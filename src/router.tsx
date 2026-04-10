@@ -3,6 +3,7 @@ import { AuthLayout } from '@/components/layout/auth-layout'
 import { DashboardLayout } from '@/components/layout/dashboard-layout'
 import { ChatLayout } from '@/components/layout/chat-layout'
 import { PublicLayout } from '@/components/layout/public-layout'
+import { AdminLayout } from '@/components/layout/admin-layout'
 
 import LandingPage from '@/pages/landing'
 import MarketplacePage from '@/pages/marketplace/index'
@@ -46,6 +47,11 @@ import SecuritySettingsPage from '@/pages/settings/security'
 import DeveloperSettingsPage from '@/pages/settings/developer'
 import ProfileSettingsPage from '@/pages/settings/profile'
 import SubscriptionsPage from '@/pages/subscriptions'
+import AdminDashboardPage from '@/pages/admin'
+import AdminTenantsPage from '@/pages/admin/tenants'
+import AdminTenantDetailPage from '@/pages/admin/tenants/detail'
+import AdminDigitalHumansPage from '@/pages/admin/digital-humans'
+import AdminRevenuePage from '@/pages/admin/revenue'
 
 export const router = createHashRouter([
   {
@@ -108,6 +114,16 @@ export const router = createHashRouter([
     element: <ChatLayout />,
     children: [
       { path: '/digital-humans/:digitalHumanId/chat', element: <DigitalHumanChatPage /> },
+    ],
+  },
+  {
+    element: <AdminLayout />,
+    children: [
+      { path: '/admin', element: <AdminDashboardPage /> },
+      { path: '/admin/tenants', element: <AdminTenantsPage /> },
+      { path: '/admin/tenants/:id', element: <AdminTenantDetailPage /> },
+      { path: '/admin/digital-humans', element: <AdminDigitalHumansPage /> },
+      { path: '/admin/revenue', element: <AdminRevenuePage /> },
     ],
   },
 ])
