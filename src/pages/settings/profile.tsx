@@ -26,8 +26,8 @@ const settingsNavItems = [
 
 export default function ProfileSettingsPage() {
   const location = useLocation()
-  const [name, setName] = useState('Neo Xu')
-  const [email, setEmail] = useState('neo@digitalstaff.ai')
+  const [name, setName] = useState('Kris Wang')
+  const [email, setEmail] = useState('kris.wang@yepai.io')
   const [language, setLanguage] = useState('en')
   const [timezone, setTimezone] = useState('utc-8')
   const [saved, setSaved] = useState(false)

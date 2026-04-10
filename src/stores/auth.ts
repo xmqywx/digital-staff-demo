@@ -14,7 +14,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   tenant: null,
   login: () => set({
     isLoggedIn: true,
-    user: { name: 'Neo Xu', email: 'neo@digitalstaff.ai', avatarUrl: '', role: 'owner' },
+    user: { name: 'Kris Wang', email: 'kris.wang@yepai.io', avatarUrl: '', role: 'owner' },
     tenant: { name: 'Acme Corp', plan: 'pro', slug: 'acme' },
   }),
   logout: () => set({ isLoggedIn: false, user: null, tenant: null }),

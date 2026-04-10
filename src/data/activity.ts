@@ -38,7 +38,7 @@ export const mockActivity: ActivityItem[] = [
   {
     id: 'act-006',
     type: 'conversation',
-    message: 'Helped Neo Xu review today\'s schedule and set reminders',
+    message: 'Helped Kris Wang review today\'s schedule and set reminders',
     digitalHumanName: 'Personal Assistant',
     timestamp: '2026-04-10T08:10:00Z',
   },
@@ -119,7 +119,7 @@ export const mockActivity: ActivityItem[] = [
   {
     id: 'act-018',
     type: 'approval',
-    message: 'Direct production database query rejected by Neo Xu',
+    message: 'Direct production database query rejected by Kris Wang',
     digitalHumanName: 'DevOps Engineer',
     timestamp: '2026-04-10T02:00:00Z',
   },

@@ -3,8 +3,8 @@ import type { TeamMember } from '@/types'
 export const mockTeamMembers: TeamMember[] = [
   {
     id: 'user-001',
-    name: 'Neo Xu',
-    email: 'neo@digitalstaff.ai',
+    name: 'Kris Wang',
+    email: 'kris.wang@yepai.io',
     role: 'owner',
     avatarUrl: 'https://api.dicebear.com/9.x/avataaars/svg?seed=neo',
     lastActive: '2026-04-10T09:15:00Z',
