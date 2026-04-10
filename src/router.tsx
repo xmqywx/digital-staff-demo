@@ -1,8 +1,13 @@
-import { createHashRouter, Navigate } from 'react-router-dom'
+import { createHashRouter } from 'react-router-dom'
 import { AuthLayout } from '@/components/layout/auth-layout'
 import { DashboardLayout } from '@/components/layout/dashboard-layout'
 import { ChatLayout } from '@/components/layout/chat-layout'
+import { PublicLayout } from '@/components/layout/public-layout'
 
+import LandingPage from '@/pages/landing'
+import MarketplacePage from '@/pages/marketplace/index'
+import MarketplaceDetailPage from '@/pages/marketplace/detail'
+import PricingPage from '@/pages/pricing'
 import LoginPage from '@/pages/login'
 import RegisterPage from '@/pages/register'
 import ForgotPasswordPage from '@/pages/forgot-password'
@@ -44,8 +49,13 @@ import SubscriptionsPage from '@/pages/subscriptions'
 
 export const router = createHashRouter([
   {
-    path: '/',
-    element: <Navigate to="/dashboard" replace />,
+    element: <PublicLayout />,
+    children: [
+      { path: '/', element: <LandingPage /> },
+      { path: '/marketplace', element: <MarketplacePage /> },
+      { path: '/marketplace/:id', element: <MarketplaceDetailPage /> },
+      { path: '/pricing', element: <PricingPage /> },
+    ],
   },
   {
     element: <AuthLayout />,
