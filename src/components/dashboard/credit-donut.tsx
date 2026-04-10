@@ -34,7 +34,7 @@ export function CreditDonut() {
               ))}
             </Pie>
             <Tooltip
-              formatter={(value: number) => formatNumber(value)}
+              formatter={(value) => formatNumber(value as number)}
               contentStyle={{
                 backgroundColor: 'var(--color-card)',
                 border: '1px solid var(--color-border)',

@@ -85,11 +85,7 @@ export function HumanCard({ digitalHuman }: HumanCardProps) {
             Edit
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="ghost" className="px-2">
-                <MoreHorizontal className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
+            <DropdownMenuTrigger render={<Button size="sm" variant="ghost" className="px-2"><MoreHorizontal className="size-4" /></Button>} />
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={handleToggleStatus}>
                 {isRunning ? 'Stop' : 'Start'}

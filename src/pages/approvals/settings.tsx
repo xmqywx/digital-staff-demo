@@ -121,7 +121,7 @@ export default function ApprovalSettingsPage() {
             <CardTitle>Fallback on Timeout</CardTitle>
           </CardHeader>
           <CardContent>
-            <Select value={fallback} onValueChange={setFallback}>
+            <Select value={fallback} onValueChange={(val) => val && setFallback(val)}>
               <SelectTrigger className="w-48">
                 <SelectValue />
               </SelectTrigger>

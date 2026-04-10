@@ -84,8 +84,8 @@ export function StepModel({ data, onChange }: StepModelProps) {
             max={1}
             step={0.1}
             value={[data.temperature]}
-            onValueChange={(val: number[]) =>
-              onChange({ temperature: val[0] })
+            onValueChange={(val) =>
+              onChange({ temperature: Array.isArray(val) ? val[0] : val })
             }
           />
         </div>

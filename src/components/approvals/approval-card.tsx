@@ -1,4 +1,4 @@
-import { Clock, CheckCircle2, XCircle, Timer } from 'lucide-react'
+import { Clock, CheckCircle2, XCircle } from 'lucide-react'
 import type { Approval } from '@/types'
 import { RISK_CONFIG } from '@/lib/constants'
 import { RiskBadge } from '@/components/shared/risk-badge'
