@@ -40,6 +40,7 @@ import NotificationSettingsPage from '@/pages/settings/notifications'
 import SecuritySettingsPage from '@/pages/settings/security'
 import DeveloperSettingsPage from '@/pages/settings/developer'
 import ProfileSettingsPage from '@/pages/settings/profile'
+import SubscriptionsPage from '@/pages/subscriptions'
 
 export const router = createHashRouter([
   {
@@ -64,6 +65,7 @@ export const router = createHashRouter([
     children: [
       { path: '/dashboard', element: <DashboardPage /> },
       { path: '/digital-humans', element: <DigitalHumansPage /> },
+      { path: '/subscriptions', element: <SubscriptionsPage /> },
       { path: '/digital-humans/new', element: <NewDigitalHumanPage /> },
       { path: '/digital-humans/:id', element: <DigitalHumanDetailPage /> },
       { path: '/conversations', element: <ConversationsPage /> },

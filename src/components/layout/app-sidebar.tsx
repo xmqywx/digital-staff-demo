@@ -14,6 +14,7 @@ import {
   LogOut,
   ChevronsUpDown,
   User,
+  ShoppingBag,
 } from 'lucide-react'
 import {
   Sidebar,
@@ -44,6 +45,7 @@ import { mockApprovals } from '@/data/approvals'
 const mainNavItems = [
   { label: 'Dashboard', icon: LayoutDashboard, to: '/dashboard' },
   { label: 'Digital Humans', icon: Bot, to: '/digital-humans', badgeKey: 'running' as const },
+  { label: 'Subscriptions', icon: ShoppingBag, to: '/subscriptions' },
   { label: 'Conversations', icon: MessageCircle, to: '/conversations' },
   { label: 'Approvals', icon: ShieldCheck, to: '/approvals', badgeKey: 'pending' as const },
   { label: 'Analytics', icon: BarChart3, to: '/analytics' },
