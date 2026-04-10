@@ -6,6 +6,11 @@ import { ChatLayout } from '@/components/layout/chat-layout'
 import LoginPage from '@/pages/login'
 import RegisterPage from '@/pages/register'
 import ForgotPasswordPage from '@/pages/forgot-password'
+import OnboardingWelcomePage from '@/pages/onboarding'
+import OnboardingCreatePage from '@/pages/onboarding/create'
+import OnboardingChannelPage from '@/pages/onboarding/channel'
+import OnboardingPlanPage from '@/pages/onboarding/plan'
+import OnboardingDonePage from '@/pages/onboarding/done'
 import DashboardPage from '@/pages/dashboard'
 import DigitalHumansPage from '@/pages/digital-humans'
 import NewDigitalHumanPage from '@/pages/digital-humans/new'
@@ -49,6 +54,11 @@ export const router = createHashRouter([
       { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
+  { path: '/onboarding', element: <OnboardingWelcomePage /> },
+  { path: '/onboarding/create', element: <OnboardingCreatePage /> },
+  { path: '/onboarding/channel', element: <OnboardingChannelPage /> },
+  { path: '/onboarding/plan', element: <OnboardingPlanPage /> },
+  { path: '/onboarding/done', element: <OnboardingDonePage /> },
   {
     element: <DashboardLayout />,
     children: [
