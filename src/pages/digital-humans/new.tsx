@@ -1,8 +1,14 @@
+import { PageTransition } from '@/components/shared/page-transition'
+import { PageHeader } from '@/components/shared/page-header'
+import { WizardShell } from '@/components/digital-humans/creation-wizard/wizard-shell'
+
 export default function NewDigitalHumanPage() {
   return (
-    <div className="space-y-2">
-      <h1 className="text-2xl font-semibold tracking-tight">Create Digital Human</h1>
-      <p className="text-muted-foreground">Coming soon.</p>
-    </div>
+    <PageTransition>
+      <PageHeader title="Create Digital Human" />
+      <div className="mt-6">
+        <WizardShell />
+      </div>
+    </PageTransition>
   )
 }
