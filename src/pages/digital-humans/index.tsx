@@ -35,7 +35,10 @@ export default function DigitalHumansPage() {
     <PageTransition>
       <div className="space-y-6">
         {/* Header */}
-        <PageHeader title="Digital Humans">
+        <PageHeader
+          title="Digital Humans"
+          description="Create, configure, and operate B2B digital humans for the MVP release."
+        >
           <Button onClick={() => navigate('/digital-humans/new')}>
             <Plus className="size-4 mr-2" />
             Create Digital Human

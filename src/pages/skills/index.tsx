@@ -28,8 +28,8 @@ export default function SkillsPage() {
     <PageTransition>
       <div className="space-y-6">
         <PageHeader
-          title="Skill Marketplace"
-          description="Browse and install capabilities for your digital humans."
+          title="Approved Skill Library"
+          description="Browse the admin-reviewed skills available for B2B digital humans. Each agent can use up to 10 in the MVP."
         />
 
         <Tabs value={activeCategory} onValueChange={setActiveCategory}>

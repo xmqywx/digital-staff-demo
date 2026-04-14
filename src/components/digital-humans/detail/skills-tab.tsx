@@ -40,7 +40,7 @@ export function SkillsTab({ digitalHuman }: SkillsTabProps) {
                 <DialogHeader>
                   <DialogTitle>Add Skill</DialogTitle>
                   <DialogDescription>
-                    Skill marketplace coming soon. Browse and install skills to extend your digital human's capabilities.
+                    The first release uses an admin-reviewed skill library. Each digital human can carry up to 10 approved skills.
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter showCloseButton />
@@ -49,6 +49,12 @@ export function SkillsTab({ digitalHuman }: SkillsTabProps) {
           </CardAction>
         </CardHeader>
         <CardContent>
+          <div className="mb-4 flex items-center justify-between rounded-lg border bg-muted/30 px-4 py-3 text-sm">
+            <span className="text-muted-foreground">
+              Skills are copied into the digital human workspace during provisioning.
+            </span>
+            <Badge variant="secondary">{skills.length}/10 selected</Badge>
+          </div>
           <Table>
             <TableHeader>
               <TableRow>

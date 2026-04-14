@@ -7,85 +7,83 @@ import { Card, CardContent } from '@/components/ui/card'
 
 const plans = [
   {
-    name: 'Free',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    description: 'Get started with the basics',
-    cta: 'Get Started',
+    name: 'Starter',
+    monthlyPrice: 99,
+    annualPrice: 79,
+    description: 'For small B2B teams launching their first digital human',
+    cta: 'Start Setup',
     ctaVariant: 'outline' as const,
     highlighted: false,
     features: [
-      '1 Digital Human',
-      '100 messages/day',
-      'Web Chat only',
-      'Basic model',
-      'Community support',
+      '2 Digital Humans',
+      'Telegram channel support',
+      'Approved skill library',
+      'Usage dashboard',
+      'Email support',
     ],
   },
   {
-    name: 'Pro',
-    monthlyPrice: 29,
-    annualPrice: 23,
-    description: 'For growing teams and power users',
-    cta: 'Start Free Trial',
+    name: 'Growth',
+    monthlyPrice: 299,
+    annualPrice: 249,
+    description: 'For teams running live customer or operations workflows',
+    cta: 'Book Launch Plan',
     ctaVariant: 'default' as const,
     highlighted: true,
     features: [
       '10 Digital Humans',
-      '5,000 messages/day',
-      '50,000 AI Credits/mo',
-      '5 Channels',
-      'API + MCP Access',
-      'HITL Approvals',
-      'Custom Skills',
+      'Telegram + WhatsApp',
+      'Subscription + usage billing',
+      'Conversation archive',
+      'Security policy controls',
       'Priority support',
+      'Launch assistance',
     ],
   },
   {
     name: 'Enterprise',
     monthlyPrice: -1,
     annualPrice: -1,
-    description: 'For organizations at scale',
+    description: 'For enterprise deployments with custom rollout needs',
     cta: 'Contact Sales',
     ctaVariant: 'outline' as const,
     highlighted: false,
     features: [
-      'Unlimited everything',
-      'All models + BYOK',
-      'All 15+ Channels',
-      'SSO/SAML',
-      'Audit Logs',
+      'Custom rollout scope',
+      'Dedicated security review',
+      'Private deployment planning',
+      'Finance and procurement support',
       'Dedicated support',
-      'SLA guarantee',
+      'SLA options',
     ],
   },
 ]
 
 const faqs = [
   {
-    question: 'What are AI Credits?',
+    question: 'How does billing work?',
     answer:
-      'AI Credits are the units used to measure AI model usage. Different models consume different amounts of credits per message. For example, a simple response from a basic model might cost 1 credit, while a complex response from an advanced model might cost 10 credits. Your plan includes a monthly credit allowance.',
+      'The product uses a base subscription plus usage-based billing. Workspace owners can monitor usage as a percentage of their monthly budget and handle payment details through Stripe.',
   },
   {
-    question: 'Can I change plans anytime?',
+    question: 'Which channels are supported in the MVP?',
     answer:
-      'Yes, you can upgrade or downgrade your plan at any time. When upgrading, you get immediate access to the new features and the price difference is prorated. When downgrading, the change takes effect at the start of your next billing cycle.',
+      'Telegram and WhatsApp are the two channels prioritized for launch. WeChat is being evaluated, but it is not part of the initial committed scope yet.',
   },
   {
-    question: 'What channels are supported?',
+    question: 'Can end users create their own agents?',
     answer:
-      'We support 15+ channels including Telegram, Slack, Discord, WhatsApp, WeChat, Lark, LINE, Email, SMS, DingTalk, and Web Chat. New channels are added regularly based on customer demand.',
+      'Not in the MVP. The first release is aimed at B-end workspace teams that create, configure, and operate digital humans internally.',
   },
   {
-    question: 'Do you offer a free trial?',
+    question: 'Can I upload a knowledge base right away?',
     answer:
-      'Yes, the Pro plan includes a 14-day free trial with full access to all Pro features. No credit card is required to start your trial. You can downgrade to the Free plan at any time if you decide not to continue.',
+      'Knowledge upload is intentionally deferred from the first release. The initial product focuses on creation, skills, channels, conversations, and billing.',
   },
   {
-    question: 'What happens when I run out of credits?',
+    question: 'Do you support refunds and complex plan changes?',
     answer:
-      'When you exhaust your monthly AI Credits, your digital humans will continue to operate but responses will be queued until credits reset at the start of your next billing cycle. You can also purchase additional credit packs at any time to avoid interruption.',
+      'The MVP keeps billing flows simple. Stripe manages payment methods, and special billing cases are expected to be handled with support rather than complex self-serve flows.',
   },
 ]
 
@@ -105,10 +103,10 @@ export default function PricingPage() {
             transition={{ duration: 0.4, ease: 'easeOut' as const }}
           >
             <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
-              Simple, Transparent Pricing
+              Pricing for the B2B MVP
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Start free, upgrade when you need more.
+              Subscription plans with usage-based billing and Stripe-managed payments.
             </p>
 
             {/* Toggle */}
@@ -156,7 +154,7 @@ export default function PricingPage() {
                   {plan.highlighted && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                       <span className="rounded-full bg-foreground px-3 py-0.5 text-xs font-medium text-background">
-                        Most Popular
+                        Recommended for Launch
                       </span>
                     </div>
                   )}

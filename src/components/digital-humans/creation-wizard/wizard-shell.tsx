@@ -1,16 +1,14 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { StepMethod } from './step-method'
 import { StepBasicInfo } from './step-basic-info'
 import { StepPersona } from './step-persona'
-import { StepModel } from './step-model'
+import { StepSkills } from './step-skills'
 import { StepChannels } from './step-channels'
 import { StepReview } from './step-review'
 import { ProvisioningProgress } from '../provisioning-progress'
 
 export interface WizardData {
-  templateId?: string
   name: string
   description: string
   role: string
@@ -18,11 +16,7 @@ export interface WizardData {
   communicationStyle: string
   identity: string
   soul: string
-  provider: string
-  model: string
-  temperature: number
-  maxTokens: number
-  failoverProvider: string
+  selectedSkillIds: string[]
   channels: string[]
 }
 
@@ -34,19 +28,14 @@ const INITIAL_DATA: WizardData = {
   communicationStyle: '',
   identity: '',
   soul: '',
-  provider: '',
-  model: '',
-  temperature: 0.7,
-  maxTokens: 4096,
-  failoverProvider: '',
+  selectedSkillIds: [],
   channels: [],
 }
 
 const STEP_LABELS = [
-  'Method',
   'Basic Info',
   'Persona',
-  'Model',
+  'Skills',
   'Channels',
   'Review',
 ]
@@ -60,14 +49,11 @@ export function WizardShell() {
     setData((prev) => ({ ...prev, ...updates }))
   }
 
-  function handleSelectTemplate(templateId: string, prefill: Partial<WizardData>) {
-    patch({ templateId, ...prefill })
-    setStep(1)
-  }
-
-  function handleStartBlank() {
-    setData(INITIAL_DATA)
-    setStep(1)
+  function canContinue(currentStep: number) {
+    if (currentStep === 0) return data.name.trim().length > 0
+    if (currentStep === 2) return data.selectedSkillIds.length > 0
+    if (currentStep === 3) return data.channels.length > 0
+    return true
   }
 
   if (provisioning) {
@@ -122,38 +108,32 @@ export function WizardShell() {
 
       {/* Step content */}
       <div className="mx-auto max-w-2xl">
-        {step === 0 && (
-          <StepMethod
-            onSelectTemplate={handleSelectTemplate}
-            onStartBlank={handleStartBlank}
-          />
-        )}
-        {step === 1 && <StepBasicInfo data={data} onChange={patch} />}
-        {step === 2 && <StepPersona data={data} onChange={patch} />}
-        {step === 3 && <StepModel data={data} onChange={patch} />}
-        {step === 4 && <StepChannels data={data} onChange={patch} />}
-        {step === 5 && <StepReview data={data} />}
+        {step === 0 && <StepBasicInfo data={data} onChange={patch} />}
+        {step === 1 && <StepPersona data={data} onChange={patch} />}
+        {step === 2 && <StepSkills data={data} onChange={patch} />}
+        {step === 3 && <StepChannels data={data} onChange={patch} />}
+        {step === 4 && <StepReview data={data} />}
       </div>
 
       {/* Navigation */}
-      {step > 0 && (
-        <div className="mx-auto flex max-w-2xl justify-between">
-          <Button
-            variant="outline"
-            onClick={() => setStep((s) => s - 1)}
-            disabled={step === 0}
-          >
-            Back
+      <div className="mx-auto flex max-w-2xl justify-between">
+        <Button
+          variant="outline"
+          onClick={() => setStep((s) => s - 1)}
+          disabled={step === 0}
+        >
+          Back
+        </Button>
+        {step < STEP_LABELS.length - 1 ? (
+          <Button disabled={!canContinue(step)} onClick={() => setStep((s) => s + 1)}>
+            Next
           </Button>
-          {step < 5 ? (
-            <Button onClick={() => setStep((s) => s + 1)}>Next</Button>
-          ) : (
-            <Button onClick={() => setProvisioning(true)}>
-              Create Digital Human
-            </Button>
-          )}
-        </div>
-      )}
+        ) : (
+          <Button disabled={!canContinue(step)} onClick={() => setProvisioning(true)}>
+            Create Digital Human
+          </Button>
+        )}
+      </div>
     </div>
   )
 }

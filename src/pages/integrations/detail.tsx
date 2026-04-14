@@ -42,6 +42,13 @@ export default function IntegrationDetailPage() {
 
   const Icon = iconMap[integration.icon] ?? Globe
   const isConnected = integration.connected && !disconnected
+  const isWeChat = integration.name === 'WeChat'
+  const fieldLabel = integration.name === 'Telegram' ? 'Telegram bot token' : 'Access token'
+  const helperText = integration.name === 'Telegram'
+    ? 'Telegram only needs a bot token, which makes it the fastest launch channel.'
+    : integration.name === 'WhatsApp'
+      ? 'WhatsApp requires Meta business credentials before the digital human can be started.'
+      : 'This channel is still being evaluated for the MVP.'
 
   return (
     <PageTransition>
@@ -53,7 +60,7 @@ export default function IntegrationDetailPage() {
         Back to Integrations
       </Link>
 
-      <PageHeader title={integration.name} />
+      <PageHeader title={integration.name} description={helperText} />
 
       <div className="mt-6 max-w-xl space-y-6">
         <Card>
@@ -93,18 +100,30 @@ export default function IntegrationDetailPage() {
               >
                 Disconnect
               </Button>
+            ) : isWeChat ? (
+              <div className="space-y-3 rounded-lg border border-dashed p-4">
+                <Badge variant="outline">Under evaluation</Badge>
+                <p className="text-sm text-muted-foreground">
+                  WeChat is visible for planning, but the setup complexity is still being reviewed
+                  and it is not part of the committed MVP delivery scope.
+                </p>
+              </div>
             ) : (
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   <label className="text-sm font-medium" htmlFor="api-token">
-                    API Token
+                    {fieldLabel}
                   </label>
                   <Input
                     id="api-token"
-                    placeholder="Paste your API token here"
+                    placeholder={`Paste your ${fieldLabel.toLowerCase()} here`}
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
                   />
+                </div>
+                <div className="rounded-lg border bg-muted/30 p-3 text-sm text-muted-foreground">
+                  The frontend owns the full bind and unbind guidance flow. The backend only needs
+                  to persist the final verified configuration.
                 </div>
                 <Button
                   size="sm"

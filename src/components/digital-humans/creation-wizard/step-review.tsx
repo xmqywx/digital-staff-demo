@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { MODEL_PROVIDERS, CHANNEL_CONFIG } from '@/lib/constants'
+import { CHANNEL_CONFIG } from '@/lib/constants'
+import { mockSkills } from '@/data/skills'
 import type { ChannelType } from '@/types'
 import type { WizardData } from './wizard-shell'
 
@@ -9,15 +10,14 @@ interface StepReviewProps {
 }
 
 export function StepReview({ data }: StepReviewProps) {
-  const providerLabel =
-    MODEL_PROVIDERS.find((p) => p.value === data.provider)?.label ?? data.provider
+  const selectedSkills = mockSkills.filter((skill) => data.selectedSkillIds.includes(skill.id))
 
   return (
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">Review</h2>
         <p className="text-sm text-muted-foreground">
-          Confirm the details before creating your digital human.
+          Confirm the MVP configuration before creating the digital human workspace.
         </p>
       </div>
 
@@ -60,17 +60,35 @@ export function StepReview({ data }: StepReviewProps) {
 
         <Separator />
 
-        {/* Model */}
+        {/* Runtime */}
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold">Model</h3>
+          <h3 className="text-sm font-semibold">Runtime</h3>
           <p className="text-sm">
-            <span className="text-muted-foreground">Provider / Model:</span>{' '}
-            {providerLabel} / {data.model || '(not set)'}
+            <span className="text-muted-foreground">Model policy:</span>{' '}
+            Shared managed model for all approved skills in the MVP
           </p>
           <p className="text-sm">
-            <span className="text-muted-foreground">Temperature:</span>{' '}
-            {data.temperature.toFixed(1)}
+            <span className="text-muted-foreground">Storage model:</span>{' '}
+            Workspace-backed configuration and skill copies
           </p>
+        </div>
+
+        <Separator />
+
+        {/* Skills */}
+        <div className="space-y-1">
+          <h3 className="text-sm font-semibold">Skills</h3>
+          {selectedSkills.length > 0 ? (
+            <div className="flex flex-wrap gap-1">
+              {selectedSkills.map((skill) => (
+                <Badge key={skill.id} variant="secondary">
+                  {skill.name}
+                </Badge>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">No skills selected</p>
+          )}
         </div>
 
         <Separator />
@@ -89,6 +107,15 @@ export function StepReview({ data }: StepReviewProps) {
           ) : (
             <p className="text-sm text-muted-foreground">No channels selected</p>
           )}
+        </div>
+
+        <Separator />
+
+        <div className="space-y-1">
+          <h3 className="text-sm font-semibold">Deferred from MVP</h3>
+          <p className="text-sm text-muted-foreground">
+            Knowledge upload, team management, custom model selection, and advanced automation controls stay hidden for now.
+          </p>
         </div>
       </div>
     </div>

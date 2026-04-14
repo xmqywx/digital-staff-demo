@@ -5,7 +5,10 @@ import { WizardShell } from '@/components/digital-humans/creation-wizard/wizard-
 export default function NewDigitalHumanPage() {
   return (
     <PageTransition>
-      <PageHeader title="Create Digital Human" />
+      <PageHeader
+        title="Create Digital Human"
+        description="Set up a business-facing digital human with approved skills and MVP channel delivery."
+      />
       <div className="mt-6">
         <WizardShell />
       </div>

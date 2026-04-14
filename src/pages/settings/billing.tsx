@@ -16,7 +16,6 @@ import { currentPlan, mockInvoices } from '@/data/billing'
 
 const settingsNavItems = [
   { label: 'General', to: '/settings' },
-  { label: 'Team', to: '/settings/team' },
   { label: 'Billing', to: '/settings/billing' },
   { label: 'Notifications', to: '/settings/notifications' },
   { label: 'Security', to: '/settings/security' },
@@ -31,15 +30,14 @@ const planFeatures: {
   enterprise: string
 }[] = [
   { label: 'Digital Humans', free: '2', pro: '10', enterprise: 'Unlimited' },
-  { label: 'Messages / day', free: '500', pro: '5,000', enterprise: 'Unlimited' },
-  { label: 'Credits / month', free: '5,000', pro: '50,000', enterprise: 'Custom' },
-  { label: 'AI Models', free: 'Haiku only', pro: 'All models', enterprise: 'All models' },
-  { label: 'Channels', free: '1', pro: '5', enterprise: 'Unlimited' },
-  { label: 'API Access', free: '—', pro: 'Yes', enterprise: 'Yes' },
-  { label: 'MCP Support', free: '—', pro: 'Yes', enterprise: 'Yes' },
-  { label: 'Human-in-the-Loop', free: '—', pro: 'Yes', enterprise: 'Yes' },
-  { label: 'Skills Marketplace', free: 'Basic', pro: 'Full', enterprise: 'Full + Custom' },
-  { label: 'Support', free: 'Community', pro: 'Email', enterprise: 'Dedicated CSM' },
+  { label: 'Messages / day', free: '1,000', pro: '5,000', enterprise: 'Custom' },
+  { label: 'Monthly usage budget', free: 'Starter', pro: 'Included + overage', enterprise: 'Custom' },
+  { label: 'Model policy', free: 'Managed runtime', pro: 'Managed runtime', enterprise: 'Managed + custom review' },
+  { label: 'Channels', free: 'Telegram', pro: 'Telegram + WhatsApp', enterprise: 'Custom rollout' },
+  { label: 'Conversation archive', free: '30 days', pro: 'Permanent', enterprise: 'Permanent' },
+  { label: 'Approved skills', free: '5 per agent', pro: '10 per agent', enterprise: 'Custom' },
+  { label: 'Knowledge upload', free: 'Later', pro: 'Later', enterprise: 'Planned with review' },
+  { label: 'Support', free: 'Email', pro: 'Priority', enterprise: 'Dedicated CSM' },
   { label: 'SLA', free: '—', pro: '—', enterprise: '99.9%' },
 ]
 
@@ -113,7 +111,7 @@ export default function BillingSettingsPage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Current Plan</CardTitle>
-                <Badge variant="default">Pro</Badge>
+                <Badge variant="default">Growth</Badge>
               </div>
             </CardHeader>
             <CardContent className="flex items-end justify-between gap-4">
@@ -123,7 +121,7 @@ export default function BillingSettingsPage() {
                   <span className="text-base font-normal text-muted-foreground">/month</span>
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Billed monthly · Next charge on May 1, 2026
+                  Stripe-managed billing · Next charge on May 1, 2026
                 </p>
               </div>
               <div className="flex gap-2">
@@ -169,7 +167,7 @@ export default function BillingSettingsPage() {
                     <TableHead>Feature</TableHead>
                     <TableHead className="text-center">Free</TableHead>
                     <TableHead className="text-center bg-primary/5 font-semibold text-foreground">
-                      Pro ✓
+                      Growth ✓
                     </TableHead>
                     <TableHead className="text-center">Enterprise</TableHead>
                   </TableRow>

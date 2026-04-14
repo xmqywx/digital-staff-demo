@@ -35,15 +35,15 @@ export function StatCards() {
       />
       <div className="group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10">
         <div className="flex-row items-center justify-between pb-0 px-4 flex">
-          <div className="text-sm font-medium text-muted-foreground">Credits Remaining</div>
+          <div className="text-sm font-medium text-muted-foreground">Monthly Usage</div>
           <Zap className="size-4 text-muted-foreground" />
         </div>
         <div className="px-4">
           <div className="text-2xl font-bold">
-            {formatNumber(creditsMax - creditsUsed)}
+            {creditsPct}%
           </div>
           <p className="text-xs text-muted-foreground">
-            {formatNumber(creditsUsed)} / {formatNumber(creditsMax)} used
+            monthly usage budget consumed
           </p>
           <div className="mt-2 h-1.5 w-full rounded-full bg-muted">
             <div

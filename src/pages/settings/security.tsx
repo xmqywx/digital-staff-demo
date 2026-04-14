@@ -10,7 +10,6 @@ import { Switch } from '@/components/ui/switch'
 
 const settingsNavItems = [
   { label: 'General', to: '/settings' },
-  { label: 'Team', to: '/settings/team' },
   { label: 'Billing', to: '/settings/billing' },
   { label: 'Notifications', to: '/settings/notifications' },
   { label: 'Security', to: '/settings/security' },
@@ -137,6 +136,32 @@ export default function SecuritySettingsPage() {
                   checked={twoFa}
                   onCheckedChange={setTwoFa}
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Skill Permission Policy</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-muted-foreground">
+              <p>
+                The MVP uses a deny-by-default permission model. Skills only get the permissions
+                that are explicitly approved for release.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-lg border p-3">
+                  <p className="font-medium text-foreground">Network</p>
+                  <p>Outbound HTTP access and third-party service calls.</p>
+                </div>
+                <div className="rounded-lg border p-3">
+                  <p className="font-medium text-foreground">Commands</p>
+                  <p>Any runtime command execution or operational tooling.</p>
+                </div>
+                <div className="rounded-lg border p-3">
+                  <p className="font-medium text-foreground">Data</p>
+                  <p>Workspace queries, records lookup, and other structured reads.</p>
+                </div>
               </div>
             </CardContent>
           </Card>

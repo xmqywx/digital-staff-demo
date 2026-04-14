@@ -29,6 +29,31 @@ export const CHANNEL_CONFIG: Record<ChannelType, { label: string; icon: string }
   web:       { label: 'Web Chat',  icon: 'Globe' },
 }
 
+export const MVP_CHANNELS: ChannelType[] = ['telegram', 'whatsapp']
+export const DEFERRED_MVP_CHANNELS: ChannelType[] = ['wechat']
+
+export const CHANNEL_DELIVERY_STATUS: Partial<Record<ChannelType, {
+  status: 'ready' | 'evaluation'
+  setupLabel: string
+  note: string
+}>> = {
+  telegram: {
+    status: 'ready',
+    setupLabel: 'Telegram bot token',
+    note: 'Fastest path for MVP. A single bot token is enough to complete setup.',
+  },
+  whatsapp: {
+    status: 'ready',
+    setupLabel: 'Meta business credentials',
+    note: 'Supported in MVP after the workspace owner finishes the guided bind flow.',
+  },
+  wechat: {
+    status: 'evaluation',
+    setupLabel: 'WeChat enterprise credentials',
+    note: 'Still being evaluated because the setup flow may be too complex for the first release.',
+  },
+}
+
 export const MODEL_PROVIDERS = [
   { value: 'anthropic', label: 'Anthropic', models: ['Claude Opus', 'Claude Sonnet', 'Claude Haiku'] },
   { value: 'openai', label: 'OpenAI', models: ['GPT-4o', 'GPT-4o mini', 'o3'] },

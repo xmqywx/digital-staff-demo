@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { Loader2, CheckCircle2, Circle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useDigitalHumansStore } from '@/stores/digital-humans'
+import { mockSkills } from '@/data/skills'
 import type { DigitalHuman, ChannelType } from '@/types'
 
 interface ProvisioningProgressProps {
@@ -15,19 +16,16 @@ interface ProvisioningProgressProps {
     communicationStyle: string
     identity: string
     soul: string
-    provider: string
-    model: string
-    temperature: number
-    maxTokens: number
+    selectedSkillIds: string[]
     channels: string[]
   }
 }
 
 const STEPS = [
-  'Generating workspace...',
-  'Preparing runtime environment...',
-  'Starting digital human...',
-  'Running readiness check...',
+  'Preparing workspace files...',
+  'Copying approved skills...',
+  'Writing channel configuration...',
+  'Starting managed runtime...',
   'Ready!',
 ]
 
@@ -40,6 +38,16 @@ export function ProvisioningProgress({ formData }: ProvisioningProgressProps) {
   const addToStore = useCallback(() => {
     const id = `dh-${Date.now()}`
     const now = new Date().toISOString()
+    const selectedSkills = mockSkills
+      .filter((skill) => formData.selectedSkillIds.includes(skill.id))
+      .map((skill) => ({
+        skillId: skill.id,
+        name: skill.name,
+        version: skill.version,
+        category: skill.category,
+        enabled: true,
+      }))
+
     const dh: DigitalHuman = {
       id,
       name: formData.name,
@@ -47,7 +55,7 @@ export function ProvisioningProgress({ formData }: ProvisioningProgressProps) {
       description: formData.description,
       avatarUrl: '',
       runtimeStatus: 'running',
-      model: { provider: formData.provider, model: formData.model },
+      model: { provider: 'managed', model: 'Shared ZeroCloud runtime' },
       channels: formData.channels as ChannelType[],
       todayConversations: 0,
       todayCredits: 0,
@@ -69,7 +77,7 @@ export function ProvisioningProgress({ formData }: ProvisioningProgressProps) {
         approvalRequiredTools: [],
         allowedCommands: [],
       },
-      skills: [],
+      skills: selectedSkills,
       knowledgeSources: [],
       mcpEnabled: false,
       apiEnabled: false,
@@ -133,7 +141,7 @@ export function ProvisioningProgress({ formData }: ProvisioningProgressProps) {
           transition={{ duration: 0.2 }}
         >
           <Button className="w-full" onClick={() => navigate('/digital-humans')}>
-            Go to Dashboard
+            Go to Digital Humans
           </Button>
         </motion.div>
       )}

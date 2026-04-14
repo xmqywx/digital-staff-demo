@@ -20,8 +20,11 @@ const iconMap: Record<string, LucideIcon> = {
   Github: Code, FileText, CalendarDays,
 }
 
-const channelIntegrations = mockIntegrations.filter((i) => i.type === 'channel')
-const thirdPartyIntegrations = mockIntegrations.filter((i) => i.type === 'third-party')
+const supportedNames = new Set(['Telegram', 'WhatsApp'])
+const evaluationNames = new Set(['WeChat'])
+
+const supportedIntegrations = mockIntegrations.filter((i) => supportedNames.has(i.name))
+const evaluationIntegrations = mockIntegrations.filter((i) => evaluationNames.has(i.name))
 
 function IntegrationGrid({
   title,
@@ -38,6 +41,7 @@ function IntegrationGrid({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {integrations.map((integration) => {
           const Icon = iconMap[integration.icon] ?? Globe
+          const isEvaluation = evaluationNames.has(integration.name)
           return (
             <Card key={integration.id}>
               <CardContent className="flex flex-col gap-3 py-5">
@@ -51,14 +55,14 @@ function IntegrationGrid({
                     </div>
                   </div>
                   <Badge
-                    variant={integration.connected ? 'default' : 'secondary'}
+                    variant={integration.connected ? 'default' : isEvaluation ? 'outline' : 'secondary'}
                     className={
                       integration.connected
                         ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                         : ''
                     }
                   >
-                    {integration.connected ? 'Connected' : 'Not Connected'}
+                    {integration.connected ? 'Connected' : isEvaluation ? 'Under evaluation' : 'Not Connected'}
                   </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground line-clamp-2">
@@ -70,7 +74,7 @@ function IntegrationGrid({
                   className="w-fit"
                   onClick={() => navigate(`/integrations/${integration.id}`)}
                 >
-                  Configure
+                  Open Setup
                 </Button>
               </CardContent>
             </Card>
@@ -84,11 +88,18 @@ function IntegrationGrid({
 export default function IntegrationsPage() {
   return (
     <PageTransition>
-      <PageHeader title="Integrations" description="Connect channels and third-party services to your digital humans." />
+      <PageHeader
+        title="Channel Setup"
+        description="Guide workspace owners through the Telegram and WhatsApp setup flows used in the MVP."
+      />
 
       <div className="mt-6 space-y-10">
-        <IntegrationGrid title="Communication Channels" integrations={channelIntegrations} />
-        <IntegrationGrid title="Third-Party Services" integrations={thirdPartyIntegrations} />
+        <div className="rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
+          Third-party service integrations and broader channel coverage stay hidden in the MVP.
+          This page focuses on the bind and unbind flows for launch-ready messaging channels.
+        </div>
+        <IntegrationGrid title="Ready for MVP" integrations={supportedIntegrations} />
+        <IntegrationGrid title="Still Under Evaluation" integrations={evaluationIntegrations} />
       </div>
     </PageTransition>
   )

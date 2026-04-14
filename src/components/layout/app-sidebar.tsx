@@ -3,9 +3,6 @@ import {
   LayoutDashboard,
   Bot,
   MessageCircle,
-  ShieldCheck,
-  BarChart3,
-  LayoutGrid,
   Puzzle,
   Link2,
   Settings,
@@ -14,7 +11,6 @@ import {
   LogOut,
   ChevronsUpDown,
   User,
-  ShoppingBag,
 } from 'lucide-react'
 import {
   Sidebar,
@@ -40,21 +36,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useDigitalHumansStore } from '@/stores/digital-humans'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
-import { mockApprovals } from '@/data/approvals'
 
 const mainNavItems = [
   { label: 'Dashboard', icon: LayoutDashboard, to: '/dashboard' },
   { label: 'Digital Humans', icon: Bot, to: '/digital-humans', badgeKey: 'running' as const },
-  { label: 'Subscriptions', icon: ShoppingBag, to: '/subscriptions' },
   { label: 'Conversations', icon: MessageCircle, to: '/conversations' },
-  { label: 'Approvals', icon: ShieldCheck, to: '/approvals', badgeKey: 'pending' as const },
-  { label: 'Analytics', icon: BarChart3, to: '/analytics' },
 ]
 
 const resourceNavItems = [
-  { label: 'Templates', icon: LayoutGrid, to: '/templates' },
-  { label: 'Skills', icon: Puzzle, to: '/skills' },
-  { label: 'Integrations', icon: Link2, to: '/integrations' },
+  { label: 'Approved Skills', icon: Puzzle, to: '/skills' },
+  { label: 'Channel Setup', icon: Link2, to: '/integrations' },
 ]
 
 export function AppSidebar() {
@@ -65,11 +56,9 @@ export function AppSidebar() {
   const { theme, toggle: toggleTheme } = useThemeStore()
 
   const runningCount = digitalHumans.filter((dh) => dh.runtimeStatus === 'running').length
-  const pendingCount = mockApprovals.filter((a) => a.status === 'pending').length
 
   const getBadge = (key?: 'running' | 'pending') => {
     if (key === 'running' && runningCount > 0) return runningCount
-    if (key === 'pending' && pendingCount > 0) return pendingCount
     return null
   }
 
@@ -120,7 +109,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Resources</SidebarGroupLabel>
+          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {resourceNavItems.map((item) => (

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MessageSquare, MessagesSquare, Clock, Star, Copy, ScrollText, MessageCircle } from 'lucide-react'
+import { MessageSquare, MessagesSquare, Clock, Radio, MessageCircle } from 'lucide-react'
 import type { DigitalHuman } from '@/types'
 import { mockConversations } from '@/data/conversations'
 import { CHANNEL_CONFIG } from '@/lib/constants'
@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button'
 
 interface OverviewTabProps {
   digitalHuman: DigitalHuman
-  onSwitchToLogs: () => void
 }
 
 function timeAgo(dateStr: string): string {
@@ -25,7 +24,7 @@ function timeAgo(dateStr: string): string {
   return `${diffD}d ago`
 }
 
-export function OverviewTab({ digitalHuman, onSwitchToLogs }: OverviewTabProps) {
+export function OverviewTab({ digitalHuman }: OverviewTabProps) {
   const conversations = mockConversations
     .filter((c) => c.digitalHumanId === digitalHuman.id)
     .slice(0, 5)
@@ -49,9 +48,9 @@ export function OverviewTab({ digitalHuman, onSwitchToLogs }: OverviewTabProps) 
           icon={Clock}
         />
         <StatCard
-          title="Satisfaction Score"
-          value={`${digitalHuman.satisfactionScore}/5`}
-          icon={Star}
+          title="Live Channels"
+          value={digitalHuman.channels.length}
+          icon={Radio}
         />
       </div>
 
@@ -101,13 +100,9 @@ export function OverviewTab({ digitalHuman, onSwitchToLogs }: OverviewTabProps) 
           <MessageCircle className="size-4" />
           Chat
         </Button>
-        <Button variant="outline">
-          <Copy className="size-4" />
-          Duplicate
-        </Button>
-        <Button variant="outline" onClick={onSwitchToLogs}>
-          <ScrollText className="size-4" />
-          View Logs
+        <Button variant="outline" render={<Link to="/conversations" />}>
+          <MessageSquare className="size-4" />
+          View Conversations
         </Button>
       </div>
     </div>

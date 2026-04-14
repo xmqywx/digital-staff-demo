@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { Play, Square, RotateCcw, ArrowLeft } from 'lucide-react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import { Play, Square, Trash2, ArrowLeft } from 'lucide-react'
 import { useDigitalHumansStore } from '@/stores/digital-humans'
 import { PageTransition } from '@/components/shared/page-transition'
 import { StatusBadge } from '@/components/shared/status-badge'
@@ -10,17 +10,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { OverviewTab } from '@/components/digital-humans/detail/overview-tab'
 import { PersonaTab } from '@/components/digital-humans/detail/persona-tab'
 import { SkillsTab } from '@/components/digital-humans/detail/skills-tab'
-import { KnowledgeTab } from '@/components/digital-humans/detail/knowledge-tab'
 import { ChannelsTab } from '@/components/digital-humans/detail/channels-tab'
-import { ModelTab } from '@/components/digital-humans/detail/model-tab'
-import { MemoryTab } from '@/components/digital-humans/detail/memory-tab'
-import { AutonomyTab } from '@/components/digital-humans/detail/autonomy-tab'
-import { ApiMcpTab } from '@/components/digital-humans/detail/api-mcp-tab'
-import { LogsTab } from '@/components/digital-humans/detail/logs-tab'
 
 export default function DigitalHumanDetailPage() {
+  const navigate = useNavigate()
   const { id } = useParams<{ id: string }>()
-  const { getById, updateStatus } = useDigitalHumansStore()
+  const { getById, updateStatus, remove } = useDigitalHumansStore()
   const [activeTab, setActiveTab] = useState('overview')
 
   const digitalHuman = id ? getById(id) : undefined
@@ -82,15 +77,15 @@ export default function DigitalHumanDetailPage() {
                   Stop
                 </Button>
                 <Button
-                  variant="outline"
+                  variant="destructive"
                   size="sm"
                   onClick={() => {
-                    updateStatus(digitalHuman.id, 'starting')
-                    setTimeout(() => updateStatus(digitalHuman.id, 'running'), 1500)
+                    remove(digitalHuman.id)
+                    navigate('/digital-humans')
                   }}
                 >
-                  <RotateCcw className="size-3.5" />
-                  Restart
+                  <Trash2 className="size-3.5" />
+                  Delete
                 </Button>
               </div>
             </div>
@@ -103,21 +98,12 @@ export default function DigitalHumanDetailPage() {
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="persona">Persona</TabsTrigger>
               <TabsTrigger value="skills">Skills</TabsTrigger>
-              <TabsTrigger value="knowledge">Knowledge</TabsTrigger>
               <TabsTrigger value="channels">Channels</TabsTrigger>
-              <TabsTrigger value="model">Model</TabsTrigger>
-              <TabsTrigger value="memory">Memory</TabsTrigger>
-              <TabsTrigger value="autonomy">Autonomy</TabsTrigger>
-              <TabsTrigger value="api-mcp">API & MCP</TabsTrigger>
-              <TabsTrigger value="logs">Logs</TabsTrigger>
             </TabsList>
           </div>
 
           <TabsContent value="overview" className="pt-6">
-            <OverviewTab
-              digitalHuman={digitalHuman}
-              onSwitchToLogs={() => setActiveTab('logs')}
-            />
+            <OverviewTab digitalHuman={digitalHuman} />
           </TabsContent>
           <TabsContent value="persona" className="pt-6">
             <PersonaTab digitalHuman={digitalHuman} />
@@ -125,26 +111,8 @@ export default function DigitalHumanDetailPage() {
           <TabsContent value="skills" className="pt-6">
             <SkillsTab digitalHuman={digitalHuman} />
           </TabsContent>
-          <TabsContent value="knowledge" className="pt-6">
-            <KnowledgeTab digitalHuman={digitalHuman} />
-          </TabsContent>
           <TabsContent value="channels" className="pt-6">
             <ChannelsTab digitalHuman={digitalHuman} />
-          </TabsContent>
-          <TabsContent value="model" className="pt-6">
-            <ModelTab digitalHuman={digitalHuman} />
-          </TabsContent>
-          <TabsContent value="memory" className="pt-6">
-            <MemoryTab digitalHuman={digitalHuman} />
-          </TabsContent>
-          <TabsContent value="autonomy" className="pt-6">
-            <AutonomyTab digitalHuman={digitalHuman} />
-          </TabsContent>
-          <TabsContent value="api-mcp" className="pt-6">
-            <ApiMcpTab digitalHuman={digitalHuman} />
-          </TabsContent>
-          <TabsContent value="logs" className="pt-6">
-            <LogsTab digitalHuman={digitalHuman} />
           </TabsContent>
         </Tabs>
       </div>

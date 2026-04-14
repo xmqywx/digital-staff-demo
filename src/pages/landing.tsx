@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Bot, Link2, Rocket, Headphones, Scale, GraduationCap, Building2, ArrowRight } from 'lucide-react'
+import { Bot, Link2, Rocket, Headphones, Megaphone, Building2, ShieldCheck, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
@@ -12,27 +12,27 @@ const fadeInUp = {
 }
 
 const stats = [
-  { value: '22+', label: 'AI Models' },
-  { value: '15+', label: 'Channels' },
-  { value: '$29/mo', label: 'Pro' },
-  { value: '<5MB', label: 'per Agent' },
+  { value: '2', label: 'MVP Channels' },
+  { value: '10', label: 'Skills per Digital Human' },
+  { value: 'B2B', label: 'Launch Focus' },
+  { value: 'Stripe', label: 'Billing Stack' },
 ]
 
 const steps = [
   {
     icon: Bot,
     title: 'Create',
-    description: "Define your digital human's identity, personality, and skills",
+    description: 'Define the digital human identity, operating style, and approved skills for a business workflow.',
   },
   {
     icon: Link2,
     title: 'Connect',
-    description: 'Link to Telegram, Slack, WhatsApp, or any of 15+ channels',
+    description: 'Guide the workspace owner through Telegram or WhatsApp setup before launch.',
   },
   {
     icon: Rocket,
     title: 'Deploy',
-    description: 'Go live in minutes. Your digital human starts working immediately',
+    description: 'Start or stop the runtime from the workspace and monitor conversations in one place.',
   },
 ]
 
@@ -40,29 +40,29 @@ const useCases = [
   {
     icon: Headphones,
     title: 'Customer Support',
-    description: '24/7 multilingual support across all channels',
+    description: 'Handle customer conversations with permanent session history and human handoff.',
   },
   {
-    icon: Scale,
-    title: 'Legal Advisory',
-    description: 'Document analysis and case research assistance',
+    icon: Megaphone,
+    title: 'Marketing Ops',
+    description: 'Run campaign drafting, publishing workflows, and brand-safe outreach.',
   },
   {
-    icon: GraduationCap,
-    title: 'Education',
-    description: 'Personalized tutoring and learning companions',
+    icon: ShieldCheck,
+    title: 'Internal Copilots',
+    description: 'Give business teams guided agents with explicit permission controls.',
   },
   {
     icon: Building2,
-    title: 'Enterprise HR',
-    description: 'Employee onboarding and policy guidance',
+    title: 'Enterprise Services',
+    description: 'Launch department-specific digital staff without exposing the product to end users.',
   },
 ]
 
 const socialStats = [
-  { value: '5,000+', label: 'Digital Humans Created' },
-  { value: '2M+', label: 'Conversations' },
-  { value: '99.9%', label: 'Uptime' },
+  { value: 'Workspace-first', label: 'Configuration Model' },
+  { value: 'S3-backed', label: 'Template & Skill Storage' },
+  { value: 'ZeroCloud', label: 'Runtime Engine' },
 ]
 
 export default function LandingPage() {
@@ -78,29 +78,29 @@ export default function LandingPage() {
             transition={{ duration: 0.5, ease: 'easeOut' as const }}
           >
             <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
-              Create AI Digital Humans
+              Build B2B Digital Humans
               <br />
-              That Work For You
+              That Ship Fast
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-              Build, deploy, and manage intelligent digital humans across 15+ channels.
-              No AI expertise required.
+              Create, configure, and launch business-facing digital humans with approved skills,
+              Telegram and WhatsApp delivery, and usage-based billing.
             </p>
             <div className="mt-10 flex items-center gap-4">
               <Link to="/register">
                 <Button size="lg">
-                  Get Started Free
+                  Start Workspace Setup
                   <ArrowRight data-icon="inline-end" />
                 </Button>
               </Link>
-              <Link to="/marketplace">
+              <Link to="/pricing">
                 <Button variant="outline" size="lg">
-                  View Marketplace
+                  View Pricing
                 </Button>
               </Link>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              No credit card required
+              MVP currently focuses on B-end workspace teams
             </p>
           </motion.div>
         </div>
@@ -129,7 +129,7 @@ export default function LandingPage() {
           <motion.div className="text-center" {...fadeInUp}>
             <h2 className="text-3xl font-bold tracking-tight">How It Works</h2>
             <p className="mt-3 text-muted-foreground">
-              Three simple steps to your first digital human
+              A narrower first release built for reliable delivery
             </p>
           </motion.div>
           <div className="mt-14 grid gap-8 md:grid-cols-3">
@@ -160,9 +160,9 @@ export default function LandingPage() {
       <section className="border-t bg-neutral-50/50 py-20 md:py-28 dark:bg-neutral-900/30">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div className="text-center" {...fadeInUp}>
-            <h2 className="text-3xl font-bold tracking-tight">Built for Every Team</h2>
+            <h2 className="text-3xl font-bold tracking-tight">Built for Business Workflows</h2>
             <p className="mt-3 text-muted-foreground">
-              Digital humans that adapt to your industry and workflows
+              Start with the highest-value B2B use cases and expand after launch
             </p>
           </motion.div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -193,7 +193,7 @@ export default function LandingPage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div className="text-center" {...fadeInUp}>
-            <h2 className="text-3xl font-bold tracking-tight">Trusted by teams worldwide</h2>
+            <h2 className="text-3xl font-bold tracking-tight">Designed for the MVP decisions already made</h2>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
               {socialStats.map((stat) => (
                 <div key={stat.label}>
@@ -213,7 +213,7 @@ export default function LandingPage() {
           {...fadeInUp}
         >
           <h2 className="text-3xl font-bold tracking-tight">
-            Ready to create your first digital human?
+            Ready to launch your first business digital human?
           </h2>
           <div className="mt-8">
             <Link to="/register">
@@ -221,7 +221,7 @@ export default function LandingPage() {
                 size="lg"
                 className="bg-white text-neutral-900 hover:bg-neutral-100"
               >
-                Get Started Free
+                Create Workspace
                 <ArrowRight data-icon="inline-end" />
               </Button>
             </Link>

@@ -15,7 +15,7 @@ export function StepBasicInfo({ data, onChange }: StepBasicInfoProps) {
       <div>
         <h2 className="text-lg font-semibold">Basic Information</h2>
         <p className="text-sm text-muted-foreground">
-          Give your digital human a name and description.
+          Name the digital human and describe the business workflow it should cover.
         </p>
       </div>
 
@@ -28,7 +28,7 @@ export function StepBasicInfo({ data, onChange }: StepBasicInfoProps) {
             id="dh-name"
             value={data.name}
             onChange={(e) => onChange({ name: e.target.value })}
-            placeholder="e.g., Support Agent"
+            placeholder="e.g., WhatsApp Support Agent"
           />
         </div>
 
@@ -41,7 +41,7 @@ export function StepBasicInfo({ data, onChange }: StepBasicInfoProps) {
             rows={3}
             value={data.description}
             onChange={(e) => onChange({ description: e.target.value })}
-            placeholder="Brief description of what this digital human does"
+            placeholder="Explain what the digital human should handle for the workspace team"
           />
         </div>
 
@@ -52,7 +52,7 @@ export function StepBasicInfo({ data, onChange }: StepBasicInfoProps) {
               <div className="flex size-16 items-center justify-center rounded-full bg-muted">
                 <User className="size-8 text-muted-foreground" />
               </div>
-              <span className="text-sm text-muted-foreground">Upload Avatar</span>
+              <span className="text-sm text-muted-foreground">Avatar upload can be refined after creation</span>
             </CardContent>
           </Card>
         </div>

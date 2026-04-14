@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input'
 
 const settingsNavItems = [
   { label: 'General', to: '/settings' },
-  { label: 'Team', to: '/settings/team' },
   { label: 'Billing', to: '/settings/billing' },
   { label: 'Notifications', to: '/settings/notifications' },
   { label: 'Security', to: '/settings/security' },

@@ -48,9 +48,9 @@ export function HumanCard({ digitalHuman }: HumanCardProps) {
 
         <Separator />
 
-        {/* Model */}
+        {/* Runtime */}
         <div className="text-sm text-muted-foreground">
-          Model: {digitalHuman.model.model}
+          Shared managed runtime
         </div>
 
         {/* Channels */}
@@ -64,8 +64,8 @@ export function HumanCard({ digitalHuman }: HumanCardProps) {
 
         {/* Stats */}
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>Today: {digitalHuman.todayConversations} chats</span>
-          <span>{digitalHuman.todayCredits} credits</span>
+          <span>{digitalHuman.skills.length} approved skills</span>
+          <span>{digitalHuman.channels.length} channels</span>
         </div>
 
         {/* Actions */}
@@ -82,21 +82,13 @@ export function HumanCard({ digitalHuman }: HumanCardProps) {
             variant="outline"
             onClick={() => navigate(`/digital-humans/${digitalHuman.id}`)}
           >
-            Edit
+            Configure
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button size="sm" variant="ghost" className="px-2"><MoreHorizontal className="size-4" /></Button>} />
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={handleToggleStatus}>
                 {isRunning ? 'Stop' : 'Start'}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => {
-                  // Duplicate: navigate to new with prefilled data (stub)
-                  navigate('/digital-humans/new')
-                }}
-              >
-                Duplicate
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="text-destructive focus:text-destructive"

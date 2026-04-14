@@ -19,14 +19,6 @@ export function PublicLayout() {
               Digital Staff
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
-              <Link to="/marketplace">
-                <Button
-                  variant={location.pathname === '/marketplace' ? 'secondary' : 'ghost'}
-                  size="sm"
-                >
-                  Marketplace
-                </Button>
-              </Link>
               <Link to="/pricing">
                 <Button
                   variant={location.pathname === '/pricing' ? 'secondary' : 'ghost'}

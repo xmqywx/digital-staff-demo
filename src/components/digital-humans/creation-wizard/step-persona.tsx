@@ -30,20 +30,20 @@ export function StepPersona({ data, onChange }: StepPersonaProps) {
       <div>
         <h2 className="text-lg font-semibold">Persona</h2>
         <p className="text-sm text-muted-foreground">
-          Define how your digital human behaves and communicates.
+          Define the operating role and communication style for the business use case.
         </p>
       </div>
 
       <div className="space-y-4">
         <div className="space-y-1.5">
           <label className="text-sm font-medium" htmlFor="dh-role">
-            Role
+            Business Role
           </label>
           <Input
             id="dh-role"
             value={data.role}
             onChange={(e) => onChange({ role: e.target.value })}
-            placeholder="e.g., You are a marketing specialist at Acme Corp"
+            placeholder="e.g., You support inbound customer issues for YepAI"
           />
         </div>
 
@@ -92,27 +92,27 @@ export function StepPersona({ data, onChange }: StepPersonaProps) {
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium" htmlFor="dh-identity">
-            Identity (IDENTITY.md)
+            Identity Instructions
           </label>
           <Textarea
             id="dh-identity"
             rows={5}
             value={data.identity}
             onChange={(e) => onChange({ identity: e.target.value })}
-            placeholder="Define who this digital human is..."
+            placeholder="Describe who this digital human is and what context it should operate with..."
           />
         </div>
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium" htmlFor="dh-soul">
-            Values &amp; Boundaries (SOUL.md)
+            Values &amp; Boundaries
           </label>
           <Textarea
             id="dh-soul"
             rows={5}
             value={data.soul}
             onChange={(e) => onChange({ soul: e.target.value })}
-            placeholder="Define personality traits, values, and behavioral boundaries..."
+            placeholder="Define what it should optimize for, and what it must avoid..."
           />
         </div>
       </div>
